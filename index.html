@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTV Karaoke Service | Professional Music Video</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #fff; background-color: #0f0f1a; }
+
+        .hero {
+            background: linear-gradient(rgba(15, 15, 26, 0.8), rgba(15, 15, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center; height: 35vh;
+            display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;
+            border-bottom: 3px solid #ff4757;
+        }
+
+        .features { padding: 40px 20px; max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .feature-box { background: #1a1a2e; padding: 30px; border-radius: 20px; text-align: center; border: 2px solid #333; transition: 0.3s; }
+        .price-tag { color: #ff4757; font-weight: 900; font-size: 3.5rem; margin: 10px 0; line-height: 1; }
+        
+        .btn-preview { color: #00f2fe; background: transparent; border: 1px solid #00f2fe; padding: 8px 15px; border-radius: 50px; cursor: pointer; font-size: 0.8rem; margin-bottom: 15px; transition: 0.3s; width: 100%; }
+        .btn-pilih { background: #ff4757; color: #fff; padding: 12px; border-radius: 50px; border: none; width: 100%; font-weight: 700; cursor: pointer; }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); align-items: center; justify-content: center; }
+        .modal-content { width: 90%; max-width: 640px; background: #1a1a2e; padding: 10px; border-radius: 15px; position: relative; border: 2px solid #00f2fe; }
+        .close-modal { position: absolute; top: -45px; right: 0; color: #fff; font-size: 20px; cursor: pointer; font-weight: bold; background: #ff4757; padding: 5px 15px; border-radius: 5px; }
+        video { width: 100%; border-radius: 8px; display: block; background: #000; }
+
+        /* Form WhatsApp Section */
+        #input-section { max-width: 600px; margin: 20px auto 80px; padding: 30px; background: #1a1a2e; border-radius: 20px; display: none; border: 1px solid #00f2fe; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; color: #00f2fe; font-size: 0.9rem; font-weight: 600; }
+        input, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #0f0f1a; color: #fff; font-family: inherit; }
+
+        /* INFO BOX UNTUK FILE BESAR */
+        .upload-info {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid #ff4757;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+        }
+        .upload-info a { color: #00f2fe; text-decoration: underline; font-weight: bold; }
+
+        .pay-info-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 242, 254, 0.05);
+            border-radius: 12px;
+            border: 1px dashed #00f2fe;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        .pay-info-box strong { color: #00f2fe; display: block; margin-bottom: 5px; }
+
+        /* Style QRIS */
+        .qris-container {
+            background: white;
+            padding: 10px;
+            display: inline-block;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .qris-container img {
+            width: 180px;
+            height: auto;
+            display: block;
+            border-radius: 5px;
+        }
+
+        footer { background: #050505; color: #777; text-align: center; padding: 30px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 id="h-title" style="color: #00f2fe;">MYKTV PRODUCTION</h1>
+            <p id="h-desc">Karaoke Music Video - Fast & Professional</p>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="feature-box">
+            <h2 style="color: #00f2fe;">KTV</h2>
+            <p style="font-size: 0.85rem; height: 50px; opacity: 0.8;">Jika ada vid.+mp3+ lyric ada diweb./sudahpunya vid. hanya tambah baca (ktv chinese), hasil VID.KTV .MP4 360p.</p>
+            <p class="price-tag">69k</p>
+            <button class="btn-preview" onclick="openModal('PREVIEW/KTV.mp4')">▶ Preview Vid. Sample</button>
+            <button class="btn-pilih" onclick="showForm('KTV - 69k')">PILIH PAKET</button>
+        </div>
+
+        <div class="feature-box">
+            <h2 style="color: #00f2fe;">KTVPLUS</h2>
+            <p style="font-size: 0.85rem; height: 50px; opacity: 0.8;">Jika ada vid./PHOTOS++mp3+ lyric ada diweb./sudahpunya vid. hanya tambah baca (ktv chinese), hasil VID.KTV .MP4 360p</p>
+            <p class="price-tag">119k</p>
+            <button class="btn-preview" onclick="openModal('PREVIEW/KTVPLUS.mp4')">▶ Preview Vid. Sample</button>
+            <button class="btn-pilih" onclick="showForm('KTV PLUS - 119k')">PILIH PAKET</button>
+        </div>
+
+        <div class="feature-box">
+            <h2 style="color: #00f2fe;">KTVPRO</h2>
+            <p style="font-size: 0.85rem; height: 50px; opacity: 0.8;">Jika ada VID./PHOTOS hasil VIDKTV DUALAUDIO.MP4 720p,  hasil KTV ada chinese+baca (khusus ktv chinese)</p>
+            <p class="price-tag">309k</p>
+            <button class="btn-preview" onclick="openModal('PREVIEW/KTVPRO.mp4')">▶ Preview Vid. Sample</button>
+            <button class="btn-pilih" onclick="showForm('KTV PRO - 309k')">PILIH PAKET</button>
+        </div>
+    </section>
+
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">CLOSE ✕</span>
+            <video id="popupVideo" controls><source src="" type="video/mp4"></video>
+            <p id="modal-note" style="text-align: center; color: #00f2fe; margin-top: 10px; font-size: 0.8rem;">NOTE: SAMPLE NO LATAR VID. NANTI LATAR VID. BISA MEMAKAI IMAGES/VIDEO DARI USER</p>
+        </div>
+    </div>
+
+    <section id="input-section">
+        <h3 id="f-title" style="text-align: center; margin-bottom: 20px; color: #00f2fe;">Detail Pesanan</h3>
+        
+        <div class="form-group">
+            <label id="l-nama">Nama Anda</label>
+            <input type="text" id="wa-nama" placeholder="Nama lengkap">
+        </div>
+        
+        <div class="form-group">
+            <label id="l-layanan">Layanan</label>
+            <input type="text" id="selected-option" readonly style="color: #ff4757; font-weight: bold;">
+        </div>
+
+        <div class="upload-info" id="up-info">
+            <strong>Punya file Video/Gambar besar (>10MB)?</strong><br>
+            Upload ke <a href="https://wetransfer.com" target="_blank">WeTransfer</a> atau Google Drive.
+        </div>
+        
+        <div class="form-group">
+            <label id="l-ket">Judul Lagu / Keterangan</label>
+            <textarea id="wa-keterangan" rows="6"></textarea>
+        </div>
+        
+        <button type="button" onclick="kirimWA()" class="btn-pilih" id="btn-wa" style="background: #25d366; margin-bottom: 20px;">KIRIM KE WHATSAPP</button>
+
+        <div class="pay-info-box">
+            <strong id="pay-title">Informasi Pembayaran / Payment Info:</strong>
+            <div class="qris-container">
+                <img src="qris.jpeg" alt="QRIS KTV">
+            </div>
+            <p id="pay-detail" style="font-weight: bold; color: #00f2fe; margin-top: 5px;">DANA</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 KTV Production | High Quality Sync</p>
+    </footer>
+
+    <script>
+        const translations = {
+            id: {
+                hDesc: "Karaoke Music Video - Cepat & Profesional. 1-3 hari selesai, Hasil MP4 Dual Audio 360p.",
+                modalNote: "NOTE: SAMPEL TANPA LATAR VIDEO. NANTI BISA PAKAI GAMBAR/VIDEO DARI ANDA.",
+                upInfo: "<strong>Punya Video/Gambar besar (>10MB)?</strong><br>Upload ke <a href='https://wetransfer.com' target='_blank'>WeTransfer</a> atau G-Drive, lampirkan link-nya di kolom keterangan.",
+                payTitle: "Informasi Pembayaran:",
+                payDetail: "DANA",
+                fTitle: "Detail Pesanan", lNama: "Nama Anda", lKet: "Judul Lagu / Keterangan",
+                fPlh: "Nama lengkap", fKetPlh: "Input ss pembayaran, judul lagu, atau link file besar...",
+                btnWA: "KIRIM KE WHATSAPP"
+            },
+            zh: {
+                hDesc: "专业卡拉OK视频制作 - 1-3个工作日完成。MP4双音频 360p 结果。",
+                modalNote: "注意：示例无背景。您可以提供自己的视频或图片作为背景。",
+                upInfo: "<strong>有大文件 (>10MB)？</strong><br>请上传至 <a href='https://wetransfer.com' target='_blank'>WeTransfer</a> 并在此粘贴链接。",
+                payTitle: "付款方式 (Scan QR to Pay):",
+                payDetail: "请扫描上方 QRIS 代码进行支付 (DANA/Shopee/QRIS)",
+                fTitle: "订单详情", lNama: "您的姓名", lKet: "歌曲名称 / 备注",
+                fPlh: "输入您的姓名", fKetPlh: "请输入支付截图、歌曲名称、大文件链接或特别说明...",
+                btnWA: "通过 WhatsApp 发送"
+            },
+            en: {
+                hDesc: "Karaoke Music Video - Fast & Professional. selesai 1-3 hari kerja dalam format VID.MP4 dualaudio(musik+vocal danmusik saja).",
+                modalNote: "NOTE: SAMPLE WITHOUT BACKGROUND. YOU CAN PROVIDE YOUR OWN IMAGES/VIDEOS.",
+                upInfo: "<strong>Have large files (>10MB)?</strong><br>Upload to <a href='https://wetransfer.com' target='_blank'>WeTransfer</a> or G-Drive.",
+                payTitle: "Payment Information:",
+                payDetail: "DANA",
+                fTitle: "Order Details", lNama: "Your Name", lKet: "Song Title / Details",
+                fPlh: "Your full name", fKetPlh: "Input payment screenshot, song title, or large file links...",
+                btnWA: "SEND TO WHATSAPP"
+            }
+        };
+
+        const userLang = navigator.language || navigator.userLanguage;
+        let lang = "en"; 
+        if (userLang.includes("id")) lang = "id";
+        else if (userLang.includes("zh")) lang = "zh";
+
+        const t = translations[lang];
+
+        document.getElementById('h-desc').innerText = t.hDesc;
+        document.getElementById('modal-note').innerText = t.modalNote;
+        document.getElementById('up-info').innerHTML = t.upInfo;
+        document.getElementById('pay-title').innerText = t.payTitle;
+        document.getElementById('pay-detail').innerText = t.payDetail;
+        document.getElementById('f-title').innerText = t.fTitle;
+        document.getElementById('l-nama').innerText = t.lNama;
+        document.getElementById('l-ket').innerText = t.lKet;
+        document.getElementById('wa-nama').placeholder = t.fPlh;
+        document.getElementById('wa-keterangan').placeholder = t.fKetPlh;
+        document.getElementById('btn-wa').innerText = t.btnWA;
+
+        const modal = document.getElementById("videoModal");
+        const video = document.getElementById("popupVideo");
+        function openModal(s) { modal.style.display="flex"; video.src=s; video.load(); video.play(); }
+        function closeModal() { modal.style.display="none"; video.pause(); video.src=""; }
+        window.onclick = function(e) { if (e.target == modal) closeModal(); }
+
+        function showForm(opt) {
+            document.getElementById('input-section').style.display = 'block';
+            document.getElementById('selected-option').value = opt;
+            document.getElementById('input-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function kirimWA() {
+            const nama = document.getElementById('wa-nama').value;
+            const pilihan = document.getElementById('selected-option').value;
+            const pesan = document.getElementById('wa-keterangan').value;
+            const nomorWA = "6281310449613";
+            if(!nama || !pesan) return alert("Lengkapi data!");
+            const teks = `Halo KTV Production!%0A%0A*DETAIL ORDER*%0A*Nama:* ${nama}%0A*Paket:* ${pilihan}%0A*Keterangan:* ${pesan}`;
+            window.open(`https://wa.me/${nomorWA}?text=${teks}`, '_blank');
+        }
+    </script>
+</body>
+</html>
